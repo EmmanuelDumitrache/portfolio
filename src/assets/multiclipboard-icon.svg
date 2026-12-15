@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#25324a"/>
+    </linearGradient>
+    <linearGradient id="mc-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#mc-bg)"/>
+  <circle cx="438" cy="78" r="130" fill="#60a5fa" opacity="0.08"/>
+  <g transform="rotate(-7 256 256)">
+    <rect x="130" y="150" width="286" height="282" rx="38" fill="#1e293b" stroke="#475569" stroke-width="5"/>
+  </g>
+  <rect x="102" y="110" width="286" height="282" rx="38" fill="url(#mc-card)"/>
+  <rect x="176" y="82" width="140" height="62" rx="22" fill="#dbeafe"/>
+  <rect x="176" y="82" width="140" height="62" rx="22" fill="none" stroke="#93c5fd" stroke-width="5"/>
+  <rect x="150" y="212" width="190" height="18" rx="9" fill="#ffffff" opacity="0.92"/>
+  <rect x="150" y="258" width="154" height="16" rx="8" fill="#dbeafe" opacity="0.78"/>
+  <rect x="150" y="300" width="182" height="16" rx="8" fill="#dbeafe" opacity="0.58"/>
+  <circle cx="352" cy="330" r="46" fill="#0f172a" stroke="#dbeafe" stroke-width="7"/>
+  <path d="M330 330l16 16 30-36" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
