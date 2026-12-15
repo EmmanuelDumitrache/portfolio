@@ -25,6 +25,7 @@ type SpotlightModalProps = {
   hasMovedIcons: boolean
   onClose: () => void
   onOpenProject: (project: Project) => void
+  onOpenAI: () => void
   onOpenAbout: () => void
   onOpenResume: () => void
   onCopyEmail: () => void
@@ -37,6 +38,7 @@ export function SpotlightModal({
   hasMovedIcons,
   onClose,
   onOpenProject,
+  onOpenAI,
   onOpenAbout,
   onOpenResume,
   onCopyEmail,
@@ -136,6 +138,18 @@ export function SpotlightModal({
 
     const actionItems: SpotlightItem[] = [
       {
+        id: 'action-ai',
+        group: 'Actions',
+        title: 'AI Engineering & Agent Systems',
+        subtitle: 'LLM pipelines, MCP servers, x402, Gemini Vision OCR & NLP',
+        keywords: 'ai llm claude gemini mcp x402 agents machine learning ocr nlp',
+        badge: '✦ AI',
+        run: () => {
+          onClose()
+          onOpenAI()
+        },
+      },
+      {
         id: 'action-about',
         group: 'Actions',
         title: 'Open About & English Resume',
@@ -230,6 +244,7 @@ export function SpotlightModal({
     hasMovedIcons,
     onClose,
     onCopyEmail,
+    onOpenAI,
     onOpenAbout,
     onOpenProject,
     onOpenResume,

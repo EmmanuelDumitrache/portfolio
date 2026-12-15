@@ -6,10 +6,15 @@ const FONT = 'var(--font-sans)'
 
 type HeroIntroProps = {
   onOpenAbout: () => void
+  onOpenAI: () => void
   onOpenSpotlight: () => void
 }
 
-export function HeroIntro({ onOpenAbout, onOpenSpotlight }: HeroIntroProps) {
+export function HeroIntro({
+  onOpenAbout,
+  onOpenAI,
+  onOpenSpotlight,
+}: HeroIntroProps) {
   const [textHovered, setTextHovered] = useState(false)
   const [pillHovered, setPillHovered] = useState(false)
   const tokyoTime = useTokyoTime()
@@ -248,6 +253,21 @@ export function HeroIntro({ onOpenAbout, onOpenSpotlight }: HeroIntroProps) {
           >
             ⌘K
           </kbd>
+        </button>
+
+        <button
+          type="button"
+          className="glass-pill"
+          style={{
+            ...quickButtonStyle,
+            borderColor: 'rgba(125,211,252,0.34)',
+            background: 'rgba(14, 116, 144, 0.34)',
+            color: 'rgb(224,242,254)',
+          }}
+          onClick={onOpenAI}
+        >
+          <span aria-hidden="true">✦</span>
+          <span>AI Engineering</span>
         </button>
 
         <button

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
+import { AIEngineeringWindow } from './components/AIEngineeringWindow'
 import { AboutWindow } from './components/AboutWindow'
 import { ContactNote } from './components/ContactNote'
 import { ContextMenu } from './components/ContextMenu'
@@ -16,7 +17,7 @@ import { EMAIL, WALLPAPERS, projects } from './data/projects'
 import type { Project } from './data/projects'
 import { useMediaQuery } from './hooks/useMediaQuery'
 
-type Panel = 'about' | 'resume' | null
+type Panel = 'about' | 'resume' | 'ai' | null
 type ContextMenuState = { x: number; y: number } | null
 
 function readInitialState(): { project: Project | null; panel: Panel } {
@@ -28,7 +29,7 @@ function readInitialState(): { project: Project | null; panel: Panel } {
     if (found) return { project: found, panel: null }
   }
   const panelParam = params.get('panel')
-  if (panelParam === 'about' || panelParam === 'resume') {
+  if (panelParam === 'about' || panelParam === 'resume' || panelParam === 'ai') {
     return { project: null, panel: panelParam }
   }
   return { project: null, panel: null }
@@ -167,7 +168,13 @@ function App() {
         target?.tagName === 'TEXTAREA' ||
         target?.isContentEditable
 
-      if (typing || spotlightOpen || event.metaKey || event.ctrlKey || event.altKey) {
+      if (
+        typing ||
+        spotlightOpen ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
         return
       }
 
@@ -197,6 +204,9 @@ function App() {
       } else if (lower === 'j' && !activeProject && !activePanel) {
         event.preventDefault()
         openPanel('resume')
+      } else if (lower === 'i' && !activeProject && !activePanel) {
+        event.preventDefault()
+        openPanel('ai')
       }
     }
 
@@ -211,9 +221,7 @@ function App() {
     spotlightOpen,
   ])
 
-  const handleDesktopContextMenu = (
-    event: ReactMouseEvent<HTMLElement>,
-  ) => {
+  const handleDesktopContextMenu = (event: ReactMouseEvent<HTMLElement>) => {
     if (isMobileLayout || activeProject || activePanel || spotlightOpen) return
     const target = event.target as HTMLElement
     if (target.closest('button, a, header, nav')) return
@@ -227,7 +235,9 @@ function App() {
       ? 'About Me'
       : activePanel === 'resume'
         ? '職務経歴書'
-        : 'Selected Work'
+        : activePanel === 'ai'
+          ? 'AI Engineering'
+          : 'Selected Work'
 
   const activeProjectIndex = activeProject
     ? projects.findIndex((p) => p.id === activeProject.id)
@@ -281,6 +291,7 @@ function App() {
             wallpaper={wallpaper}
             activePanel={activePanel}
             onOpenProject={openProject}
+            onOpenAI={() => openPanel('ai')}
             onOpenAbout={() => openPanel('about')}
             onOpenResume={() => openPanel('resume')}
             onOpenSpotlight={() => setSpotlightOpen(true)}
@@ -296,6 +307,7 @@ function App() {
               onToggleWallpaper={handleToggleWallpaper}
               onResetLayout={handleResetLayout}
               onOpenSpotlight={() => setSpotlightOpen(true)}
+              onOpenAI={() => openPanel('ai')}
               onOpenAbout={() => openPanel('about')}
               onOpenResume={() => openPanel('resume')}
               onCopyEmail={handleCopyEmail}
@@ -315,6 +327,7 @@ function App() {
             {showIntro && (
               <HeroIntro
                 onOpenAbout={() => openPanel('about')}
+                onOpenAI={() => openPanel('ai')}
                 onOpenSpotlight={() => setSpotlightOpen(true)}
               />
             )}
@@ -322,7 +335,7 @@ function App() {
             {showContactNote && <ContactNote />}
 
             <DockBar
-              activePanel={activePanel}
+              activePanel={activePanel === 'ai' ? null : activePanel}
               onOpenAbout={() => openPanel('about')}
               onOpenResume={() => openPanel('resume')}
               onCopyEmail={handleCopyEmail}
@@ -340,6 +353,14 @@ function App() {
           onClose={closeAllWindows}
           onPrev={() => stepProject(-1)}
           onNext={() => stepProject(1)}
+        />
+      )}
+
+      {!activeProject && activePanel === 'ai' && (
+        <AIEngineeringWindow
+          onClose={closeAllWindows}
+          onOpenProject={openProject}
+          onOpenAbout={() => openPanel('about')}
         />
       )}
 
@@ -363,6 +384,7 @@ function App() {
           hasMovedIcons={hasMovedIcons}
           onClose={() => setSpotlightOpen(false)}
           onOpenProject={openProject}
+          onOpenAI={() => openPanel('ai')}
           onOpenAbout={() => openPanel('about')}
           onOpenResume={() => openPanel('resume')}
           onCopyEmail={handleCopyEmail}
@@ -381,6 +403,7 @@ function App() {
           onOpenSpotlight={() => setSpotlightOpen(true)}
           onToggleWallpaper={handleToggleWallpaper}
           onResetLayout={handleResetLayout}
+          onOpenAI={() => openPanel('ai')}
           onOpenAbout={() => openPanel('about')}
           onOpenResume={() => openPanel('resume')}
           onCopyEmail={handleCopyEmail}

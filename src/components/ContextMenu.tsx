@@ -11,6 +11,7 @@ type ContextMenuProps = {
   onOpenSpotlight: () => void
   onToggleWallpaper: () => void
   onResetLayout: () => void
+  onOpenAI: () => void
   onOpenAbout: () => void
   onOpenResume: () => void
   onCopyEmail: () => void
@@ -36,6 +37,7 @@ export function ContextMenu({
   onOpenSpotlight,
   onToggleWallpaper,
   onResetLayout,
+  onOpenAI,
   onOpenAbout,
   onOpenResume,
   onCopyEmail,
@@ -89,6 +91,13 @@ export function ContextMenu({
       run: onResetLayout,
     },
     { kind: 'divider', id: 'div-1' },
+    {
+      kind: 'action',
+      id: 'ai',
+      label: '✦ AI Engineering & Systems',
+      shortcut: 'I',
+      run: onOpenAI,
+    },
     {
       kind: 'action',
       id: 'about',

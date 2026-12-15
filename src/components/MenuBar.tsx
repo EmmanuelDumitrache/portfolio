@@ -9,6 +9,7 @@ type MenuBarProps = {
   onToggleWallpaper: () => void
   onResetLayout: () => void
   onOpenSpotlight: () => void
+  onOpenAI: () => void
   onOpenAbout: () => void
   onOpenResume: () => void
   onCopyEmail: () => void
@@ -21,6 +22,7 @@ export function MenuBar({
   onToggleWallpaper,
   onResetLayout,
   onOpenSpotlight,
+  onOpenAI,
   onOpenAbout,
   onOpenResume,
   onCopyEmail,
@@ -144,6 +146,17 @@ export function MenuBar({
           {activeLabel}
         </span>
 
+        <button
+          type="button"
+          className="glass-pill"
+          style={{
+            ...itemButtonStyle,
+            color: 'rgb(186,230,253)',
+          }}
+          onClick={onOpenAI}
+        >
+          ✦ AI Engineering
+        </button>
         <button
           type="button"
           className="glass-pill"

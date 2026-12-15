@@ -10,8 +10,9 @@ type MobileFilter = 'all' | 'live' | 'ai' | 'systems'
 
 type MobileHomeProps = {
   wallpaper: Wallpaper
-  activePanel: 'about' | 'resume' | null
+  activePanel: 'about' | 'resume' | 'ai' | null
   onOpenProject: (project: Project) => void
+  onOpenAI: () => void
   onOpenAbout: () => void
   onOpenResume: () => void
   onOpenSpotlight: () => void
@@ -23,6 +24,7 @@ export function MobileHome({
   wallpaper,
   activePanel,
   onOpenProject,
+  onOpenAI,
   onOpenAbout,
   onOpenResume,
   onOpenSpotlight,
@@ -268,6 +270,18 @@ export function MobileHome({
           </p>
 
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={onOpenAI}
+              style={{
+                ...actionChipStyle,
+                background: 'rgba(14,116,144,0.38)',
+                borderColor: 'rgba(125,211,252,0.36)',
+                color: 'rgb(224,242,254)',
+              }}
+            >
+              ✦ AI Stack
+            </button>
             <button
               type="button"
               onClick={onOpenAbout}
@@ -526,7 +540,7 @@ export function MobileHome({
       />
 
       <DockBar
-        activePanel={activePanel}
+        activePanel={activePanel === 'ai' ? null : activePanel}
         onOpenAbout={onOpenAbout}
         onOpenResume={onOpenResume}
         onCopyEmail={onCopyEmail}
