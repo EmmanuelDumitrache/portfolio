@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { GITHUB_ICON } from '../data/projects'
 import type { Project } from '../data/projects'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { WindowShell } from './WindowShell'
 
 const FONT = 'var(--font-sans)'
@@ -29,6 +30,7 @@ export function ProjectWindow({
 }: ProjectWindowProps) {
   const [galleryIndex, setGalleryIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const narrowTitlebar = useMediaQuery('(max-width: 420px)')
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -84,18 +86,20 @@ export function ProjectWindow({
 
   const headerRight = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-      <span
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 11,
-          fontVariantNumeric: 'tabular-nums',
-          color: SUBTLE,
-          marginRight: 2,
-        }}
-      >
-        {String(projectIndex + 1).padStart(2, '0')} /{' '}
-        {String(totalProjects).padStart(2, '0')}
-      </span>
+      {!narrowTitlebar && (
+        <span
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: 11,
+            fontVariantNumeric: 'tabular-nums',
+            color: SUBTLE,
+            marginRight: 2,
+          }}
+        >
+          {String(projectIndex + 1).padStart(2, '0')} /{' '}
+          {String(totalProjects).padStart(2, '0')}
+        </span>
+      )}
       <button
         type="button"
         style={navButtonStyle}

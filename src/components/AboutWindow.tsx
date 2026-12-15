@@ -484,14 +484,24 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
             }}
           >
             <span style={eyebrowStyle}>Full-stack software engineer</span>
-            <button
-              type="button"
-              style={languageButtonStyle}
-              onClick={onOpenResume}
-              aria-label="Open Japanese CV"
-            >
-              日本語版
-            </button>
+            <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <button
+                type="button"
+                style={languageButtonStyle}
+                onClick={() => window.print()}
+                aria-label="Print or save resume as PDF"
+              >
+                Print / PDF
+              </button>
+              <button
+                type="button"
+                style={languageButtonStyle}
+                onClick={onOpenResume}
+                aria-label="Open Japanese CV"
+              >
+                日本語版
+              </button>
+            </div>
           </div>
           <h2 style={nameStyle}>Emmanuel Dumitrache</h2>
           <p style={roleLineStyle}>TypeScript · Next.js · Node.js</p>

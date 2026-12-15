@@ -11,8 +11,9 @@ import agentRankingIcon from '../assets/agentranking-icon.webp'
 import agentRankingPreview from '../assets/agentranking-preview.webp'
 import paydlyIcon from '../assets/paydly-icon.svg'
 import paydlyPreview from '../assets/paydly-preview.webp'
-import hypergridIcon from '../assets/hypergrid-icon.svg'
-import hypergridPreview from '../assets/hypergrid-preview.webp'
+import jlptbuddyIcon from '../assets/jlptbuddy-icon.webp'
+import jlptbuddyPreview from '../assets/jlptbuddy-preview.webp'
+import jlptbuddyIos from '../assets/jlptbuddy-ios.webp'
 import nihongoLogo from '../assets/nihongo-logo.webp'
 import nihongoRichMenu from '../assets/nihongo-richmenu.webp'
 
@@ -34,6 +35,7 @@ export type Project = {
   slug: string
   title: string
   cardTitle?: string
+  shortPitch: string
   category: ProjectCategory
   isLive?: boolean
   anchorX: number
@@ -110,6 +112,7 @@ export const projects: Project[] = [
     slug: 'kairo-news',
     title: 'Kairo News',
     cardTitle: 'Kairo News',
+    shortPitch: 'AI Catalyst Terminal · Live',
     category: 'ai',
     isLive: true,
     anchorX: 17,
@@ -189,6 +192,7 @@ export const projects: Project[] = [
     slug: 'qonquer3',
     title: 'Qonquer 3.0',
     cardTitle: 'Qonquer 3.0',
+    shortPitch: 'Rust + WebGPU Engine · Live',
     category: 'systems',
     isLive: true,
     anchorX: 83,
@@ -215,7 +219,7 @@ export const projects: Project[] = [
     accentColor: '#e09a36',
     year: '2026',
     location: 'Live US-West beta',
-    format: 'Rust · wgpu · WebAssembly · WebSockets',
+    format: 'Rust · wgpu · WebAssembly · Cloudflare Workers',
     tags: ['Rust', 'WebGPU', 'WASM', 'MMORPG'],
     role: 'Engine & full-stack developer',
     subtitle:
@@ -234,7 +238,7 @@ export const projects: Project[] = [
     metrics: [
       { label: 'Core Stack', value: '100% Rust' },
       { label: 'Renderer', value: 'wgpu · WASM / Metal' },
-      { label: 'Realm', value: 'US-West Live' },
+      { label: 'Portal', value: 'Cloudflare Workers' },
     ],
     stack: [
       'Rust',
@@ -245,19 +249,20 @@ export const projects: Project[] = [
       'Web Audio',
       'BLAKE3 Asset Packs',
       'Argon2id',
+      'Cloudflare Workers',
+      'Vite 8 / React',
       'Caddy',
-      'Linux VPS',
     ],
     description: [
       'A clean-room Rust workspace recreating the classic Patch 5517 Conquer Online engine: custom binary parsers for legacy TQ archives (WDF, WDB, C3, DMap), an authoritative headless game server, and a single wgpu client that targets native macOS/Windows and WebAssembly browsers.',
-      'Paired with qonquer3.com — a multilingual web portal featuring a live US-West Character Armory, item database, rankings, guides, and instant browser play at play.qonquer3.com with WebGPU and WebGL2 fallback.',
+      'Paired with qonquer3.com on Cloudflare Workers — a multilingual web portal featuring a live US-West Character Armory, item database, rankings, guides, and instant browser play at play.qonquer3.com with WebGPU and WebGL2 fallback.',
     ],
     highlights: [
       'Pure-Rust binary parsers for WDF, WDB, C3 3D meshes, DMap walkgrids, and INI tables',
       'Single wgpu/winit client compiling to native Metal/Vulkan and wasm32 WebGPU/WebGL2',
       'Content-addressed BLAKE3 asset packing for on-demand HTTP streaming in the browser',
       'Authoritative headless Rust game server behind Caddy with Argon2id auth & rate limits',
-      'Live web portal (qonquer3.com) with Character Armory, rankings, and 9-language UI',
+      'Live Cloudflare Workers portal (qonquer3.com) with Armory, rankings, and 9-language UI',
       'Built-in 8-step quest onboarding, 3D wings, auto-updates, and hourly VPS backups',
     ],
   },
@@ -266,6 +271,7 @@ export const projects: Project[] = [
     slug: 'agentranking',
     title: 'AgentRanking',
     cardTitle: 'AgentRanking',
+    shortPitch: '24k+ On-Chain AI Agents · Live',
     category: 'ai',
     isLive: true,
     anchorX: 21,
@@ -327,6 +333,7 @@ export const projects: Project[] = [
     slug: 'paydly',
     title: 'Paydly',
     cardTitle: 'Paydly',
+    shortPitch: 'Xero Invoice Reminders · SaaS',
     category: 'saas',
     isLive: false,
     anchorX: 79,
@@ -383,59 +390,74 @@ export const projects: Project[] = [
   },
   {
     id: 5,
-    slug: 'hypergrid',
-    title: 'HyperGrid',
-    cardTitle: 'HyperGrid',
+    slug: 'jlptbuddy',
+    title: 'JLPTBuddy',
+    cardTitle: 'JLPTBuddy',
+    shortPitch: 'Offline JLPT N2 · macOS & iOS',
     category: 'systems',
     isLive: false,
     anchorX: 16.5,
     anchorY: 71,
-    thumbnail: hypergridIcon,
-    previewImage: hypergridPreview,
+    thumbnail: jlptbuddyIcon,
+    previewImage: jlptbuddyPreview,
+    gallery: [
+      {
+        label: 'macOS App',
+        src: jlptbuddyPreview,
+        caption:
+          'Native macOS Electron app with adaptive daily study sessions, check-in mocks, furigana toggle, and section progress.',
+      },
+      {
+        label: 'iPhone App',
+        src: jlptbuddyIos,
+        caption:
+          'Capacitor 8 iOS build sharing the exact same React study engine, bundled neural audio, and isolated local profiles.',
+      },
+    ],
     kind: 'software',
     themeGradient:
-      'radial-gradient(circle at 92% -10%, rgba(139,92,246,0.34), transparent 44%), radial-gradient(circle at 4% 115%, rgba(34,211,238,0.24), transparent 48%), rgb(17,19,33)',
-    accentColor: '#8b5cf6',
-    year: '2025',
-    location: 'Binance Futures',
-    format: 'Python · WebSockets · Supabase',
-    tags: ['Python', 'Trading', 'Binance', 'WebSockets'],
-    githubUrl: 'https://github.com/EmmanuelDumitrache/hypergrid',
-    repoName: 'EmmanuelDumitrache/hypergrid',
-    role: 'Developer',
-    subtitle: 'A grid trading bot with a real-time operations dashboard.',
-    statusLabel: 'Trading system · MIT',
-    platform: 'Binance Futures · Python',
-    sourceLabel: 'MIT license',
-    previewLabel: 'Dashboard · preview',
-    previewBadge: 'Live metrics',
+      'radial-gradient(circle at 92% -10%, rgba(244,63,94,0.36), transparent 45%), radial-gradient(circle at 4% 115%, rgba(59,130,246,0.24), transparent 48%), rgb(20,18,28)',
+    accentColor: '#f43f5e',
+    year: '2026',
+    location: 'macOS & iOS',
+    format: 'Electron · Capacitor 8 · React 19 · Kuromoji',
+    tags: ['Electron', 'iOS', 'Offline-First', 'Japanese'],
+    role: 'Creator & solo developer',
+    subtitle:
+      'An offline-first JLPT N2 study engine built for macOS and iPhone from a single shared codebase.',
+    statusLabel: 'Desktop & iOS app · Offline-first',
+    platform: 'macOS (Electron) · iOS (Capacitor 8)',
+    sourceLabel: 'Personal native build',
+    previewLabel: 'Native app · macOS & iOS',
+    previewBadge: 'Electron + iOS',
     previewCaption:
-      'A live cockpit for grid performance, positions, VPS health, and logs.',
+      'One React + TypeScript study engine packaged for macOS arm64 and iOS via Capacitor 8 (Swift Package Manager).',
     metrics: [
-      { label: 'Feed', value: 'Sub-second WS' },
-      { label: 'Security', value: 'AES-256-GCM' },
-      { label: 'Control', value: 'Web + Telegram' },
+      { label: 'Targets', value: 'macOS + iOS' },
+      { label: 'Audio', value: 'Neural TTS (Offline)' },
+      { label: 'Engine', value: 'SRS + Adaptive Plan' },
     ],
     stack: [
-      'Python 3',
-      'Binance Futures API',
-      'WebSockets',
-      'Telegram Bot API',
-      'Supabase',
-      'React / Vite',
-      'Docker',
+      'React 19',
+      'TypeScript',
+      'Electron',
+      'Capacitor 8 (SPM)',
+      'Vite 8',
+      'Kuromoji NLP',
+      'edge-tts / VOICEVOX',
+      'Offline Storage',
     ],
     description: [
-      'A high-frequency grid trading bot for Binance Futures with real-time WebSocket market data, configurable grid presets, and a Telegram control interface.',
-      'Ships with an operations dashboard for live PnL, active positions, fills, VPS health, logs, and a terminal. Multi-user ready, with AES-256-GCM encrypted API keys and Supabase-backed persistence.',
+      'An offline-first JLPT N2 preparation app that builds a daily adaptive study session — spaced-repetition reviews, new vocabulary, grammar points, test-format drills, reading passages, and listening clips — automatically weighting whichever exam section is weakest.',
+      'Engineered with a single React/TypeScript core that ships as a native arm64 macOS Electron app (with daily JSON backups) and an iPhone app via Capacitor 8 + Swift Package Manager with bundled listening audio and isolated local profiles.',
     ],
     highlights: [
-      'Automated buy-low / sell-high grid engine with configurable spacing and leverage',
-      'Sub-second WebSocket market data and automatic grid recentering',
-      'Telegram inline controls for status, PnL, pause, resume, and presets',
-      'Liquidation alerts, drawdown protection, and crash detection',
-      'Encrypted API keys with isolated multi-user instances',
-      'React/Vite dashboard with live logs, positions, and VPS health',
+      'Single shared study engine running on macOS (Electron) and iOS (Capacitor 8 + SPM)',
+      'Adaptive daily planner + timed mini check-in mocks scored out of 60 per section',
+      'Build-time Kuromoji morphological furigana generation with tappable kanji gloss popups',
+      'Offline neural Japanese listening audio pipeline (Microsoft edge-tts & VOICEVOX fallback)',
+      'Unified review queue merging due SRS cards and past mistakes with source deep-links',
+      'Multi-profile local accounts on iOS and automated rolling daily backups on macOS',
     ],
   },
   {
@@ -443,6 +465,7 @@ export const projects: Project[] = [
     slug: 'nihongo-companion',
     title: 'Nihongo Companion',
     cardTitle: 'Nihongo',
+    shortPitch: 'AI Japanese Assistant · LINE',
     category: 'ai',
     isLive: false,
     anchorX: 83.5,

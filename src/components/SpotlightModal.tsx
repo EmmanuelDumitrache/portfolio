@@ -592,7 +592,7 @@ export function SpotlightModal({
             color: 'rgba(255,255,255,0.45)',
           }}
         >
-          <span>↑↓ Navigate · ↵ Open</span>
+          <span>↑↓ Navigate · ↵ Open · 1–6 Quick open</span>
           <span>Emmanuel OS · Spotlight</span>
         </div>
       </div>

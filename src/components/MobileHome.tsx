@@ -51,7 +51,7 @@ export function MobileHome({
     { id: 'all', label: `All (${projects.length})` },
     { id: 'live', label: `Live (${liveCount})` },
     { id: 'ai', label: 'AI & Data' },
-    { id: 'systems', label: 'Systems & SaaS' },
+    { id: 'systems', label: 'Apps & SaaS' },
   ]
 
   const containerStyle: CSSProperties = {
@@ -508,6 +508,22 @@ export function MobileHome({
           </div>
         </section>
       </div>
+
+      <div
+        aria-hidden="true"
+        className="no-print"
+        style={{
+          position: 'fixed',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 'calc(112px + env(safe-area-inset-bottom))',
+          background:
+            'linear-gradient(180deg, rgba(6,10,18,0) 0%, rgba(6,10,18,0.72) 65%, rgba(6,10,18,0.92) 100%)',
+          pointerEvents: 'none',
+          zIndex: 20,
+        }}
+      />
 
       <DockBar
         activePanel={activePanel}

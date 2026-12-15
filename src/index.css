@@ -163,6 +163,67 @@ input:focus-visible {
   transform: scale(0.975);
 }
 
+.context-menu-item {
+  transition: background-color 0.12s ease;
+}
+
+.context-menu-item:not(:disabled):hover {
+  background: rgba(56, 130, 246, 0.34);
+}
+
+/* Clean print / Save PDF styling when printing the English or Japanese CV */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root,
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .window-overlay {
+    position: static !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .window-drag-wrapper {
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  .window-panel {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .window-titlebar {
+    display: none !important;
+  }
+
+  .window-body {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

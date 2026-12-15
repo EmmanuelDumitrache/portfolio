@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import { AboutWindow } from './components/AboutWindow'
 import { ContactNote } from './components/ContactNote'
+import { ContextMenu } from './components/ContextMenu'
 import { DockBar } from './components/DockBar'
 import { HeroIntro } from './components/HeroIntro'
 import { JapaneseResumeWindow } from './components/JapaneseResumeWindow'
@@ -16,6 +17,7 @@ import type { Project } from './data/projects'
 import { useMediaQuery } from './hooks/useMediaQuery'
 
 type Panel = 'about' | 'resume' | null
+type ContextMenuState = { x: number; y: number } | null
 
 function readInitialState(): { project: Project | null; panel: Panel } {
   if (typeof window === 'undefined') return { project: null, panel: null }
@@ -52,6 +54,7 @@ function App() {
   )
   const [activePanel, setActivePanel] = useState<Panel>(initial.panel)
   const [spotlightOpen, setSpotlightOpen] = useState(false)
+  const [contextMenu, setContextMenu] = useState<ContextMenuState>(null)
   const [wallpaperIndex, setWallpaperIndex] = useState(0)
   const [resetVersion, setResetVersion] = useState(0)
   const [hasMovedIcons, setHasMovedIcons] = useState(false)
@@ -94,23 +97,14 @@ function App() {
     syncUrl(activeProject, activePanel)
   }, [activeProject, activePanel])
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        setSpotlightOpen((prev) => !prev)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
-
   const openProject = useCallback((project: Project) => {
+    setContextMenu(null)
     setActivePanel(null)
     setActiveProject(project)
   }, [])
 
   const openPanel = useCallback((panel: Exclude<Panel, null>) => {
+    setContextMenu(null)
     setActiveProject(null)
     setActivePanel(panel)
   }, [])
@@ -158,6 +152,75 @@ function App() {
     }
   }, [showToast])
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setContextMenu(null)
+        setSpotlightOpen((prev) => !prev)
+        return
+      }
+
+      const target = event.target as HTMLElement | null
+      const typing =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable
+
+      if (typing || spotlightOpen || event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+
+      if (event.key === '/') {
+        event.preventDefault()
+        setContextMenu(null)
+        setSpotlightOpen(true)
+        return
+      }
+
+      if (event.key >= '1' && event.key <= '6') {
+        const chosen = projects[Number(event.key) - 1]
+        if (chosen) {
+          event.preventDefault()
+          openProject(chosen)
+        }
+        return
+      }
+
+      const lower = event.key.toLowerCase()
+      if (lower === 'w' && !activeProject && !activePanel) {
+        event.preventDefault()
+        handleToggleWallpaper()
+      } else if (lower === 'a' && !activeProject && !activePanel) {
+        event.preventDefault()
+        openPanel('about')
+      } else if (lower === 'j' && !activeProject && !activePanel) {
+        event.preventDefault()
+        openPanel('resume')
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [
+    activePanel,
+    activeProject,
+    handleToggleWallpaper,
+    openPanel,
+    openProject,
+    spotlightOpen,
+  ])
+
+  const handleDesktopContextMenu = (
+    event: ReactMouseEvent<HTMLElement>,
+  ) => {
+    if (isMobileLayout || activeProject || activePanel || spotlightOpen) return
+    const target = event.target as HTMLElement
+    if (target.closest('button, a, header, nav')) return
+    event.preventDefault()
+    setContextMenu({ x: event.clientX, y: event.clientY })
+  }
+
   const activeLabel = activeProject
     ? activeProject.title
     : activePanel === 'about'
@@ -191,80 +254,82 @@ function App() {
   }
 
   return (
-    <main style={rootStyle}>
-      {WALLPAPERS.map((wp, idx) => (
-        <div
-          key={wp.id}
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 0,
-            backgroundImage: `url("${wp.src}")`,
-            backgroundSize: 'cover',
-            backgroundPosition: wp.id === 'fuji' ? 'center top' : 'center',
-            backgroundRepeat: 'no-repeat',
-            opacity: idx === wallpaperIndex ? 1 : 0,
-            transition: 'opacity 0.6s ease',
-          }}
-        />
-      ))}
+    <main style={rootStyle} onContextMenu={handleDesktopContextMenu}>
+      <div className="no-print" aria-hidden="true">
+        {WALLPAPERS.map((wp, idx) => (
+          <div
+            key={wp.id}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 0,
+              backgroundImage: `url("${wp.src}")`,
+              backgroundSize: 'cover',
+              backgroundPosition: wp.id === 'fuji' ? 'center top' : 'center',
+              backgroundRepeat: 'no-repeat',
+              opacity: idx === wallpaperIndex ? 1 : 0,
+              transition: 'opacity 0.6s ease',
+            }}
+          />
+        ))}
+        <div style={gradientStyle} />
+      </div>
 
-      <div style={gradientStyle} aria-hidden="true" />
-
-      {isMobileLayout ? (
-        <MobileHome
-          wallpaper={wallpaper}
-          activePanel={activePanel}
-          onOpenProject={openProject}
-          onOpenAbout={() => openPanel('about')}
-          onOpenResume={() => openPanel('resume')}
-          onOpenSpotlight={() => setSpotlightOpen(true)}
-          onToggleWallpaper={handleToggleWallpaper}
-          onCopyEmail={handleCopyEmail}
-        />
-      ) : (
-        <>
-          <MenuBar
-            activeLabel={activeLabel}
+      <div className="no-print">
+        {isMobileLayout ? (
+          <MobileHome
             wallpaper={wallpaper}
-            hasMovedIcons={hasMovedIcons}
-            onToggleWallpaper={handleToggleWallpaper}
-            onResetLayout={handleResetLayout}
-            onOpenSpotlight={() => setSpotlightOpen(true)}
-            onOpenAbout={() => openPanel('about')}
-            onOpenResume={() => openPanel('resume')}
-            onCopyEmail={handleCopyEmail}
-          />
-
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpen={openProject}
-              resetVersion={resetVersion}
-              onIconMoved={() => setHasMovedIcons(true)}
-              short={shortLandscape}
-            />
-          ))}
-
-          {showIntro && (
-            <HeroIntro
-              onOpenAbout={() => openPanel('about')}
-              onOpenSpotlight={() => setSpotlightOpen(true)}
-            />
-          )}
-
-          {showContactNote && <ContactNote />}
-
-          <DockBar
             activePanel={activePanel}
+            onOpenProject={openProject}
             onOpenAbout={() => openPanel('about')}
             onOpenResume={() => openPanel('resume')}
+            onOpenSpotlight={() => setSpotlightOpen(true)}
+            onToggleWallpaper={handleToggleWallpaper}
             onCopyEmail={handleCopyEmail}
           />
-        </>
-      )}
+        ) : (
+          <>
+            <MenuBar
+              activeLabel={activeLabel}
+              wallpaper={wallpaper}
+              hasMovedIcons={hasMovedIcons}
+              onToggleWallpaper={handleToggleWallpaper}
+              onResetLayout={handleResetLayout}
+              onOpenSpotlight={() => setSpotlightOpen(true)}
+              onOpenAbout={() => openPanel('about')}
+              onOpenResume={() => openPanel('resume')}
+              onCopyEmail={handleCopyEmail}
+            />
+
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onOpen={openProject}
+                resetVersion={resetVersion}
+                onIconMoved={() => setHasMovedIcons(true)}
+                short={shortLandscape}
+              />
+            ))}
+
+            {showIntro && (
+              <HeroIntro
+                onOpenAbout={() => openPanel('about')}
+                onOpenSpotlight={() => setSpotlightOpen(true)}
+              />
+            )}
+
+            {showContactNote && <ContactNote />}
+
+            <DockBar
+              activePanel={activePanel}
+              onOpenAbout={() => openPanel('about')}
+              onOpenResume={() => openPanel('resume')}
+              onCopyEmail={handleCopyEmail}
+            />
+          </>
+        )}
+      </div>
 
       {activeProject && (
         <ProjectWindow
@@ -306,7 +371,25 @@ function App() {
         />
       )}
 
-      <Toast message={toastMessage} />
+      {contextMenu && (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          wallpaper={wallpaper}
+          hasMovedIcons={hasMovedIcons}
+          onClose={() => setContextMenu(null)}
+          onOpenSpotlight={() => setSpotlightOpen(true)}
+          onToggleWallpaper={handleToggleWallpaper}
+          onResetLayout={handleResetLayout}
+          onOpenAbout={() => openPanel('about')}
+          onOpenResume={() => openPanel('resume')}
+          onCopyEmail={handleCopyEmail}
+        />
+      )}
+
+      <div className="no-print">
+        <Toast message={toastMessage} />
+      </div>
     </main>
   )
 }

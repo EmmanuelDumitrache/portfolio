@@ -491,14 +491,24 @@ export function JapaneseResumeWindow({
               }}
             >
               <span style={eyebrowStyle}>フルスタックソフトウェアエンジニア</span>
-              <button
-                type="button"
-                style={languageButtonStyle}
-                onClick={onOpenEnglish}
-                aria-label="Open English CV"
-              >
-                English
-              </button>
+              <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <button
+                  type="button"
+                  style={languageButtonStyle}
+                  onClick={() => window.print()}
+                  aria-label="職務経歴書を印刷またはPDF保存"
+                >
+                  印刷 / PDF
+                </button>
+                <button
+                  type="button"
+                  style={languageButtonStyle}
+                  onClick={onOpenEnglish}
+                  aria-label="Open English CV"
+                >
+                  English
+                </button>
+              </div>
             </div>
             <h2 style={nameStyle}>Emmanuel Dumitrache</h2>
             <p style={readingStyle}>エマニュエル・ドゥミトラケ</p>

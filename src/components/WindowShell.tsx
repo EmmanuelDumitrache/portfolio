@@ -217,21 +217,22 @@ export function WindowShell({
 
   return (
     <div
-      className="fade-in"
+      className="fade-in window-overlay"
       style={overlayStyle}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <div style={dragWrapperStyle}>
+      <div className="window-drag-wrapper" style={dragWrapperStyle}>
         <div
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className={isMobile ? 'sheet-up' : 'spring-in'}
+          className={`${isMobile ? 'sheet-up' : 'spring-in'} window-panel`}
           style={panelStyle}
         >
           <div
+            className="window-titlebar"
             style={titleBarStyle}
             onPointerDown={handleTitlePointerDown}
             onDoubleClick={!isMobile ? toggleMaximize : undefined}
@@ -338,7 +339,7 @@ export function WindowShell({
             )}
           </div>
 
-          <div className="portfolio-scroll" style={bodyStyle}>
+          <div className="portfolio-scroll window-body" style={bodyStyle}>
             <div style={bodyContentStyle}>{children}</div>
           </div>
         </div>

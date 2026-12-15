@@ -187,6 +187,35 @@ export function ProjectCard({
           {project.cardTitle ?? project.title}
         </span>
       </span>
+      {!short && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: 'calc(100% + 5px)',
+            left: '50%',
+            transform: `translate(-50%, ${hovered && !isDragging ? 0 : -4}px)`,
+            opacity: hovered && !isDragging ? 1 : 0,
+            pointerEvents: 'none',
+            padding: '4px 9px',
+            borderRadius: 999,
+            background: 'rgba(10,15,26,0.84)',
+            border: '1px solid rgba(255,255,255,0.16)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            boxShadow: '0 8px 22px rgba(0,0,0,0.32)',
+            fontFamily: FONT,
+            fontSize: 11,
+            fontWeight: 500,
+            letterSpacing: '-0.01em',
+            color: 'rgba(255,255,255,0.88)',
+            whiteSpace: 'nowrap',
+            transition: 'opacity 0.16s ease, transform 0.18s ease',
+          }}
+        >
+          {project.shortPitch}
+        </span>
+      )}
     </button>
   )
 }
