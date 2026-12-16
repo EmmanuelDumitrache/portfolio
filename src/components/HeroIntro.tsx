@@ -205,7 +205,7 @@ export function HeroIntro({
         onMouseLeave={() => setTextHovered(false)}
       >
         <h1 style={headlineStyle}>
-          Full-stack engineer
+          Full-stack &amp; AI engineer
           <br />
           based in{' '}
           <span style={cityStyle}>
@@ -214,8 +214,8 @@ export function HeroIntro({
           </span>
         </h1>
         <p style={sublineStyle}>
-          Building real-time web products, AI catalyst terminals, and Rust/WebGPU
-          systems — end to end.
+          Shipping production web apps, LLM-powered workflows, and real-time
+          Rust systems — end to end.
         </p>
       </div>
 

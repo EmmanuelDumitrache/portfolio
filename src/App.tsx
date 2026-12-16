@@ -234,7 +234,7 @@ function App() {
     : activePanel === 'about'
       ? 'About Me'
       : activePanel === 'resume'
-        ? '職務経歴書'
+        ? '履歴書・職務経歴書'
         : activePanel === 'ai'
           ? 'AI Engineering'
           : 'Selected Work'

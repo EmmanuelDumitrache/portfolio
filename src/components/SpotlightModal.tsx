@@ -153,8 +153,10 @@ export function SpotlightModal({
         id: 'action-about',
         group: 'Actions',
         title: 'Open About & English Resume',
-        subtitle: 'Experience, skills, Tokyo visa status, and contact details',
-        keywords: 'about me resume cv bio tokyo experience skills',
+        subtitle:
+          'StackCinder, Reece Tech, Inaba Foods, skills & Japan Spouse Visa',
+        keywords:
+          'about me resume cv bio tokyo experience skills stackcinder reece inaba spouse visa playwright qa python',
         badge: 'EN',
         run: () => {
           onClose()
@@ -164,13 +166,44 @@ export function SpotlightModal({
       {
         id: 'action-resume-ja',
         group: 'Actions',
-        title: '職務経歴書 / Japanese CV',
-        subtitle: 'Open Japanese resume window',
-        keywords: 'japanese cv resume nihongo 履歴書 職務経歴書 日本語',
+        title: '履歴書・職務経歴書 / Japanese CV',
+        subtitle: 'Open Japanese JIS rirekisho & work history window',
+        keywords:
+          'japanese cv resume nihongo rirekisho 履歴書 職務経歴書 日本語 いなば食品',
         badge: '日本語',
         run: () => {
           onClose()
           onOpenResume()
+        },
+      },
+      {
+        id: 'action-download-pdf-en',
+        group: 'Actions',
+        title: 'Download English Resume (PDF)',
+        subtitle: 'Emmanuel_Dumitrache_Resume.pdf — Full-Stack & Applied AI CV',
+        keywords: 'download pdf resume cv english save file',
+        badge: 'PDF ↓',
+        run: () => {
+          onClose()
+          const link = document.createElement('a')
+          link.href = '/Emmanuel_Dumitrache_Resume.pdf'
+          link.download = 'Emmanuel_Dumitrache_Resume.pdf'
+          link.click()
+        },
+      },
+      {
+        id: 'action-download-pdf-ja',
+        group: 'Actions',
+        title: '履歴書PDFをダウンロード (Japanese PDF)',
+        subtitle: 'Emmanuel_Dumitrache_Resume_JA.pdf — 履歴書・職務経歴書',
+        keywords: 'download pdf resume cv japanese 履歴書 職務経歴書 保存',
+        badge: 'PDF ↓',
+        run: () => {
+          onClose()
+          const link = document.createElement('a')
+          link.href = '/Emmanuel_Dumitrache_Resume_JA.pdf'
+          link.download = 'Emmanuel_Dumitrache_Resume_JA.pdf'
+          link.click()
         },
       },
       {

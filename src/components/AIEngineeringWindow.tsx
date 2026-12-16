@@ -19,8 +19,8 @@ const AI_PILLARS = [
     eyebrow: '01 · Production LLM Pipelines',
     title: 'Deduplication, Verification & Structured Scoring',
     summary:
-      'Built multi-provider LLM pipelines (Anthropic Claude SDK, Vercel AI SDK, Google Gemini) that cluster real-time news streams, score impact 0–100, enforce strict Zod schemas, and degrade gracefully on API errors or timeouts.',
-    tags: ['Anthropic SDK', 'Vercel AI SDK', 'Google Gemini', 'Zod Schemas'],
+      'Built multi-provider LLM pipelines (Claude, OpenAI, and Google Gemini APIs) with structured JSON outputs, prompt pipelines, semantic clustering, 0–100 severity scoring, and automated fallback/retry logic.',
+    tags: ['Claude · OpenAI · Gemini', 'Structured JSON', 'Prompt Pipelines', 'Zod Schemas'],
     projectSlug: 'kairo-news',
     projectLabel: 'Inspect Kairo News',
   },
@@ -46,8 +46,8 @@ const AI_PILLARS = [
     eyebrow: '04 · AI-Native Engineering & QA',
     title: 'Fast Iteration Backed by Deterministic Verification',
     summary:
-      'Use Claude Code and Cursor daily to ship full-stack web, Rust/WebGPU, and native iOS/macOS software — pairing rapid AI-assisted iteration with strict TypeScript types, idempotent queues, automated tests, and manual review.',
-    tags: ['Claude Code', 'Cursor', 'Vitest / Playwright', 'Idempotent Workers'],
+      'Use Claude Code and Cursor daily alongside local open-weight LLM hosting and fine-tuning — pairing fast AI-assisted iteration with strict TypeScript types, Playwright & Vitest test suites, CI/CD, and senior code review.',
+    tags: ['Claude Code · Cursor', 'Local LLMs & Fine-Tuning', 'Playwright / Vitest', 'CI/CD'],
     projectSlug: 'jlptbuddy',
     projectLabel: 'Inspect JLPTBuddy',
   },

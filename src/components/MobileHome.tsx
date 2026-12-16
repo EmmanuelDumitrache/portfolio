@@ -251,7 +251,7 @@ export function MobileHome({
                   fontWeight: 500,
                 }}
               >
-                Full-Stack Engineer · Tokyo, Japan
+                Full-Stack &amp; Applied AI Engineer · Tokyo
               </p>
             </div>
           </div>
@@ -265,8 +265,8 @@ export function MobileHome({
               letterSpacing: '-0.01em',
             }}
           >
-            Building real-time web products, AI catalyst terminals, and
-            Rust/WebGPU systems — end to end.
+            Shipping production web apps, LLM-powered workflows, and real-time
+            Rust systems — end to end.
           </p>
 
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>

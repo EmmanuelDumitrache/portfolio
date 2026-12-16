@@ -1,6 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
+import whitePortrait from '../assets/emmanuel-dumitrache-white.jpg'
+import stackcinderLogo from '../assets/logos/stackcinder.svg'
+import reeceLogo from '../assets/logos/reece.png'
+import inabaLogo from '../assets/logos/inaba.svg'
+import federationLogo from '../assets/logos/federation.png'
+import lumifyLogo from '../assets/logos/lumify.png'
+import qonquerIcon from '../assets/qonquer3-icon.webp'
+import agentRankingIcon from '../assets/agentranking-icon.webp'
+import kairoIcon from '../assets/kairo-icon.webp'
+import nihongoLogo from '../assets/nihongo-logo.webp'
+import paydlyIcon from '../assets/paydly-icon.svg'
 import {
-  ABOUT_ICON,
   EMAIL,
   EMAIL_URL,
   GITHUB_URL,
@@ -26,10 +36,40 @@ type Bullet = {
   text: string
 }
 
+type ExperienceItem = {
+  role: string
+  company: string
+  logo: string
+  logoWide?: boolean
+  url?: string
+  urlLabel?: string
+  location: string
+  period: string
+  bullets: readonly Bullet[]
+}
+
+type ProjectItem = {
+  name: string
+  subtitle: string
+  logo: string
+  url?: string
+  urlLabel?: string
+  stack: readonly string[]
+  bullets: readonly Bullet[]
+}
+
 const skillGroups = [
   {
     label: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'SQL', 'Python'],
+    items: [
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'Python',
+      'Rust',
+      'SQL',
+      'HTML5',
+      'CSS3',
+    ],
   },
   {
     label: 'Frontend',
@@ -37,135 +77,292 @@ const skillGroups = [
       'React',
       'Next.js (App Router)',
       'Tailwind CSS',
+      'HTML5 Canvas',
       'Responsive UI',
-      'Form validation',
+      'Cross-Browser Accessibility',
     ],
   },
   {
-    label: 'Backend & data',
+    label: 'Backend & APIs',
     items: [
       'Node.js',
       'Express',
       'REST APIs',
+      'WebSockets',
+      'Webhooks',
+      'OAuth 2.0',
+      'Rate Limiting',
+      'Idempotency',
+      'Cron & Queue Workers',
       'Prisma',
-      'PostgreSQL',
-      'SQLite',
-      'Supabase (Auth, RLS)',
-      'Redis / Valkey',
-      'Scheduled jobs',
     ],
   },
   {
-    label: 'Integrations & QA',
+    label: 'AI & LLM Systems',
+    items: [
+      'Claude, OpenAI & Google Gemini APIs (Text & Vision/OCR)',
+      'Local LLM Hosting & Fine-Tuning (Open-Weight Models)',
+      'Model Context Protocol (MCP)',
+      'Structured Outputs',
+      'Rolling Context/Memory Management',
+      'Prompt Engineering',
+      'AI-Assisted Workflows (Claude Code, Cursor)',
+    ],
+  },
+  {
+    label: 'Databases & Caching',
+    items: [
+      'PostgreSQL',
+      'SQLite',
+      'Supabase (Auth, Row-Level Security)',
+      'Redis / Valkey',
+    ],
+  },
+  {
+    label: 'Testing & QA Automation',
+    items: [
+      'Playwright',
+      'Vitest',
+      'Jest',
+      'Automated E2E & Integration Testing',
+      'API & Webhook Smoke Testing',
+      'Regression Suites',
+      'Bug Triage & Defect Tracking (Jira)',
+    ],
+  },
+  {
+    label: 'Cloud, DevOps & Observability',
+    items: [
+      'Docker',
+      'Docker Compose',
+      'Kubernetes',
+      'Linux (VPS Administration)',
+      'GitHub Actions (CI/CD)',
+      'Vercel',
+      'Netlify',
+      'Cloudflare (Tunnel, DNS)',
+      'AWS',
+      'GCP',
+      'Structured Logging',
+      'Health Checks',
+      'Uptime Monitoring',
+    ],
+  },
+  {
+    label: 'Integrations & Collaboration',
     items: [
       'LINE Messaging API',
       'Stripe',
-      'Xero (OAuth 2.0)',
-      'Resend',
+      'Xero',
+      'X (Twitter) API',
       'Telegram Bot API',
-      'Google Gemini',
-      'Claude / LLM APIs',
-      'MCP',
-      'Automated tests',
+      'Resend',
+      'GitHub API',
+      'Agile / Scrum',
+      'Bilingual EN/JP Cross-Team Coordination',
     ],
   },
-  {
-    label: 'Infra & tooling',
-    items: [
-      'Git / GitHub',
-      'Linux VPS',
-      'Vercel',
-      'Netlify',
-      'Cloudflare Tunnel',
-      'Claude Code',
-      'Cursor',
-    ],
-  },
-]
+] as const
 
-const experience = [
+const experience: readonly ExperienceItem[] = [
   {
-    role: 'Full-Stack Software Engineer',
-    company: 'Sundeck Studio',
-    location: 'Melbourne, VIC, Australia',
-    period: 'Mar 2024 – Sep 2026',
+    role: 'Junior Full-Stack & AI Software Engineer',
+    company: 'StackCinder',
+    logo: stackcinderLogo,
+    url: 'https://stackcinder.com',
+    urlLabel: 'stackcinder.com',
+    location: 'Melbourne, Australia (Remote / Hybrid)',
+    period: '2024 – Present',
     bullets: [
       {
-        text: 'Collaborated with a small, distributed team of developers, designers, and international contributors to ship production web applications, APIs, and automated workflows end to end in TypeScript, Next.js, and Node.js.',
+        text: 'Develop and maintain full-stack web features and internal tools using TypeScript, React, Next.js, Node.js, and PostgreSQL within an Agile engineering team.',
       },
       {
-        lead: 'Billing & Reminder Platform (Next.js / TypeScript / Supabase / Stripe / Xero)',
-        text: 'Implemented Xero OAuth 2.0 integration with automatic token refresh, invoice syncing, scheduled reminder jobs (7, 14, and 21 days overdue), idempotent send logs, Supabase row-level security, and Stripe subscription billing.',
+        text: 'Build and integrate LLM-powered product features (OpenAI, Claude, and Gemini APIs), implementing structured JSON outputs, prompt pipelines, and automated fallback/retry logic.',
       },
       {
-        lead: 'Data Aggregation & Search Platform (Next.js / PostgreSQL / Valkey)',
-        text: 'Built large-scale Next.js/TypeScript application modules (130+ pages, 450+ API routes) with background indexers, search, rankings, profiles, verification flows, LLM/GitHub integrations, and an MCP connector.',
+        text: 'Utilize AI-assisted development workflows (Cursor, Claude Code) to accelerate feature prototyping, unit test generation, and codebase refactoring under senior code review.',
       },
       {
-        lead: 'Messaging & AI Automation Systems (Node.js / Express / LINE / LLM)',
-        text: 'Built a TypeScript/Express service on LINE Messaging API and Google Gemini on a Linux VPS featuring translation, grammar explanations, sentence correction, conversation practice, vision/image reading, async webhook handling, SQLite de-duplication, push fallbacks, rolling conversation memory, and JST reminders.',
+        text: 'Implement REST API endpoints, webhook handlers, and database schema updates with Prisma/Supabase, ensuring data validation, rate limiting, and Row-Level Security (RLS).',
       },
-    ] satisfies Bullet[],
+      {
+        text: 'Write automated unit and integration tests in Vitest and GitHub Actions CI/CD pipelines to catch regressions prior to staging and production releases.',
+      },
+    ],
   },
   {
-    role: 'Junior Web & QA Developer',
-    company: 'Confetti Design',
-    location: 'Melbourne, VIC, Australia',
-    period: 'Oct 2023 – Feb 2024',
+    role: 'QA & Test Automation Engineer',
+    company: 'Reece Tech (Reece Group)',
+    logo: reeceLogo,
+    url: 'https://reece.tech',
+    urlLabel: 'reece.tech',
+    location: 'Melbourne, Australia',
+    period: '2023 – 2024',
     bullets: [
       {
-        text: 'Started in a hands-on web and QA-focused role within a small studio team, building and verifying responsive web features, forms, integrations, and release checks.',
+        text: 'Executed end-to-end functional, regression, and cross-browser QA testing across customer-facing e-commerce and B2B trade web platforms.',
       },
       {
-        text: 'Built scheduled monitoring and notification utilities with overlap guards and idempotent delivery (Node.js/SQLite polling/alert services and internal tooling) alongside offline unit and smoke test suites.',
+        text: 'Developed and maintained automated UI and API test suites using Playwright and TypeScript, reducing manual regression testing cycles prior to scheduled releases.',
       },
       {
-        text: 'Investigated UI/API defects, edge cases, and regression issues before and after release, tightening validation and error handling across web workflows.',
+        text: 'Collaborated closely with frontend, backend, and product squads in Agile sprints to reproduce defects, isolate root causes via network/application logs, and verify bug fixes in Jira.',
       },
-    ] satisfies Bullet[],
+      {
+        text: 'Validated checkout, account authentication, and third-party API integrations across staging environments to ensure release stability and mobile responsiveness.',
+      },
+    ],
   },
   {
-    role: 'General Affairs Staff',
-    company: 'Inaba Foods',
+    role: 'International Web & Digital Operations Coordinator',
+    company: 'Inaba Foods Co., Ltd.',
+    logo: inabaLogo,
+    logoWide: true,
     location: 'Tokyo, Japan',
-    period: 'May 2022 – Sep 2023',
+    period: '2022 – 2023',
     bullets: [
       {
-        text: 'Handled internal coordination, documentation, and day-to-day office operations in a Japanese-language workplace.',
+        text: "Coordinated web updates, localized product content, and digital asset rollouts across Inaba Foods' international websites for North American, European, and APAC markets.",
       },
-    ] satisfies Bullet[],
+      {
+        text: 'Acted as the primary bilingual liaison between Tokyo headquarters and overseas regional teams/vendors, leading regular alignment calls to resolve localization, content, and technical web issues.',
+      },
+      {
+        text: 'Performed structured QA checks on international web pages, product catalogs, and distributor portals to verify multi-language accuracy, broken links, and layout consistency.',
+      },
+      {
+        text: 'Streamlined internal documentation and cross-regional workflows in a fast-paced Japanese corporate environment, bridging communication between Japanese stakeholders and global partners.',
+      },
+    ],
   },
 ]
 
-const practices = [
-  'Test failure paths alongside happy paths: API errors, timeouts, expired tokens, retries, and malformed input.',
-  'Design for idempotency using send logs, de-duplication keys, and execution guards to prevent duplicate notifications or overlapping jobs.',
-  'Debug production issues from application logs and database state, isolating root causes and shipping fixes.',
-  'Use AI coding tools daily while reviewing, testing, and verifying every shipped change, including non-deterministic LLM features.',
+const keyProjects: readonly ProjectItem[] = [
+  {
+    name: 'Qonquer Online',
+    subtitle: 'Real-Time Browser MMORPG Engine',
+    logo: qonquerIcon,
+    url: 'https://qonquer.online',
+    urlLabel: 'qonquer.online',
+    stack: [
+      'Rust',
+      'TypeScript',
+      'WebSockets',
+      'HTML5 Canvas',
+      'Docker',
+      'Linux',
+    ],
+    bullets: [
+      {
+        text: 'Re-engineered a classic real-time MMORPG server and custom binary network protocol in Rust, enabling zero-install browser gameplay over low-latency WebSockets.',
+      },
+      {
+        text: 'Built deterministic server tick loops, binary packet serialization, spatial entity synchronization, and session state management, containerized with Docker Compose on a Linux VPS.',
+      },
+    ],
+  },
+  {
+    name: 'AgentRanking',
+    subtitle: 'AI Agent Search & Indexing Platform',
+    logo: agentRankingIcon,
+    url: 'https://agentranking.io',
+    urlLabel: 'agentranking.io',
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Valkey', 'MCP'],
+    bullets: [
+      {
+        text: 'Architected a full-stack discovery and ranking platform with automated background indexers aggregating public AI agent registries.',
+      },
+      {
+        text: 'Shipped full-text search, verification flows, GitHub/LLM integrations, and a public Model Context Protocol (MCP) connector for programmatic AI tool queries.',
+      },
+    ],
+  },
+  {
+    name: 'Kairo',
+    subtitle: 'Automated News Aggregation & Deduplication Pipeline',
+    logo: kairoIcon,
+    urlLabel: 'kaironews',
+    stack: ['TypeScript', 'Node.js', 'Python', 'X (Twitter) API', 'Linux'],
+    bullets: [
+      {
+        text: 'Built an automated ingestion and story-deduplication pipeline that collects, clusters, and summarizes real-time news streams for automated distribution via the X API.',
+      },
+      {
+        text: 'Implemented scheduled worker jobs, semantic similarity filtering, rate-limit-safe publishing guards, and structured logging with uptime monitoring on a Linux VPS.',
+      },
+    ],
+  },
+  {
+    name: 'Nihongo Companion',
+    subtitle: 'AI Japanese Learning & Daily-Life LINE Assistant',
+    logo: nihongoLogo,
+    stack: [
+      'TypeScript',
+      'Express',
+      'Gemini API',
+      'LINE Messaging API',
+      'SQLite',
+      'Docker',
+    ],
+    bullets: [
+      {
+        text: 'Built a production LINE Messaging API bot featuring instant webhook acknowledgment, cryptographic signature verification, SQLite event deduplication, push-message fallbacks, and health checks.',
+      },
+      {
+        text: 'Implemented rolling LLM conversation memory, Vision/OCR translation for Japanese signs, menus, and municipal notices, JST natural-language reminders, and an offline automated self-test suite.',
+      },
+    ],
+  },
+  {
+    name: 'Paydly',
+    subtitle: 'Automated Xero Invoice-Reminder SaaS',
+    logo: paydlyIcon,
+    stack: [
+      'Next.js 14',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'Stripe',
+      'Resend',
+    ],
+    bullets: [
+      {
+        text: 'Engineered a multi-tenant SaaS integrating Xero via OAuth 2.0 (with automatic token refresh) to sync overdue invoices and trigger escalating 7/14/21-day email reminders.',
+      },
+      {
+        text: 'Built secured daily Vercel Cron workers, idempotent send logs to eliminate duplicate emails, Supabase Row-Level Security (RLS), and Stripe subscription billing.',
+      },
+    ],
+  },
 ]
 
 const education = [
   {
-    degree: 'Bachelor of Business Administration (Human Resource Management)',
+    degree:
+      'Bachelor of Information Technology (Software Application Development)',
     school: 'Federation University Australia',
+    logo: federationLogo,
     period: '2018 – 2021',
-    note: 'High Distinctions in Employment Law',
+    note: null,
   },
   {
-    degree: 'Full-Stack Web Development Program',
+    degree: 'Certified Full-Stack Web Development Program',
     school: 'Lumify Learn',
-    period: '2023',
+    logo: lumifyLogo,
+    period: null,
     note: 'JavaScript, TypeScript, React, Python',
   },
 ]
 
 const languages = [
   { name: 'English', level: 'Native', detail: null },
-  { name: 'Romanian', level: 'Native', detail: null },
+  { name: 'Romanian', level: 'Fluent', detail: null },
   {
     name: 'Japanese',
     level: 'Conversational',
-    detail: 'Prior employment in a Japanese-language office in Tokyo',
+    detail:
+      'Experienced in Japanese corporate offices and bilingual team coordination',
   },
 ]
 
@@ -187,7 +384,7 @@ function ResumeSection({
         borderTop: `1px solid ${RULE}`,
       }}
     >
-      <div style={{ flex: '0 0 106px', paddingTop: 2 }}>
+      <div style={{ flex: '0 0 112px', paddingTop: 2 }}>
         <h3
           style={{
             margin: 0,
@@ -300,12 +497,14 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
 
   const portraitStyle: CSSProperties = {
     width: 96,
-    height: 96,
+    height: 120,
     flexShrink: 0,
-    borderRadius: 18,
+    borderRadius: 16,
     objectFit: 'cover',
+    objectPosition: 'center top',
     display: 'block',
-    border: '1px solid rgba(255,255,255,0.18)',
+    background: '#ffffff',
+    border: '1px solid rgba(255,255,255,0.22)',
     boxShadow: '0 12px 32px rgba(0,0,0,0.3)',
   }
 
@@ -337,7 +536,7 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
     borderRadius: 64,
     border: '1px solid rgba(255,255,255,0.16)',
     background: 'rgba(255,255,255,0.06)',
-    color: 'rgba(255,255,255,0.65)',
+    color: 'rgba(255,255,255,0.72)',
     fontFamily: FONT,
     fontWeight: 500,
     fontSize: 10,
@@ -345,6 +544,7 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
     letterSpacing: '0.02em',
     cursor: 'pointer',
     whiteSpace: 'nowrap',
+    textDecoration: 'none',
   }
 
   const nameStyle: CSSProperties = {
@@ -470,7 +670,7 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
     <WindowShell title="About Me" onClose={onClose} wide>
       <header style={headerStyle}>
         <img
-          src={ABOUT_ICON}
+          src={whitePortrait}
           alt="Emmanuel Dumitrache"
           style={portraitStyle}
         />
@@ -481,17 +681,36 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
+              flexWrap: 'wrap',
             }}
           >
-            <span style={eyebrowStyle}>Full-stack software engineer</span>
-            <div className="no-print" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={eyebrowStyle}>
+              Full-Stack &amp; Applied AI Software Engineer
+            </span>
+            <div
+              className="no-print"
+              style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}
+            >
+              <a
+                href="/Emmanuel_Dumitrache_Resume.pdf"
+                download="Emmanuel_Dumitrache_Resume.pdf"
+                style={{
+                  ...languageButtonStyle,
+                  background: 'rgba(0,102,221,0.34)',
+                  borderColor: 'rgba(104,166,255,0.45)',
+                  color: 'white',
+                }}
+                aria-label="Download English Resume PDF"
+              >
+                Download PDF ↓
+              </a>
               <button
                 type="button"
                 style={languageButtonStyle}
                 onClick={() => window.print()}
                 aria-label="Print or save resume as PDF"
               >
-                Print / PDF
+                Print
               </button>
               <button
                 type="button"
@@ -504,7 +723,9 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
             </div>
           </div>
           <h2 style={nameStyle}>Emmanuel Dumitrache</h2>
-          <p style={roleLineStyle}>TypeScript · Next.js · Node.js</p>
+          <p style={roleLineStyle}>
+            TypeScript · React · Next.js · Node.js · Python · Rust
+          </p>
 
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <span style={headerChipStyle}>Greater Tokyo Area, Japan</span>
@@ -519,7 +740,7 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
                   flexShrink: 0,
                 }}
               />
-              Spouse visa · unrestricted work rights, no sponsorship required
+              Japan Spouse Visa · unrestricted work authorization
             </span>
           </div>
 
@@ -564,28 +785,26 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
         </div>
       </header>
 
-      <ResumeSection title="Profile">
+      <ResumeSection title="Summary">
         <p style={paragraphStyle}>
-          Full-stack software engineer with experience building, testing, and
-          operating web applications end to end in TypeScript, Next.js, and
-          Node.js across data modelling, REST APIs, authentication, payments,
-          background jobs, deployment, and production debugging.
-        </p>
-        <p style={paragraphStyle}>
-          Transitioned into full-stack engineering through web development,
-          QA/test automation, and integration work in small,
-          distributed/international teams. Experienced integrating LINE
-          Messaging API, Stripe, Xero (OAuth 2.0), and LLM APIs. Native English
-          and Romanian speaker with conversational Japanese and prior full-time
-          office employment in Tokyo.
+          Full-Stack &amp; Applied AI Software Engineer with 4+ years of
+          industry experience (2022–Present) across web engineering, quality
+          assurance automation, and international digital operations in Japan
+          and Australia. Experienced in shipping production web applications,
+          LLM-powered workflows, and real-time systems using TypeScript, React,
+          Next.js, Node.js, Python, and Rust. Proven background bridging
+          Japanese headquarters and English-speaking engineering/international
+          teams, combining hands-on AI-assisted development, automated testing,
+          and reliable cloud deployments. Holds a Japan Spouse Visa with
+          unrestricted work authorization.
         </p>
       </ResumeSection>
 
-      <ResumeSection title="Skills">
+      <ResumeSection title="Technical Skills">
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(205px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: 12,
           }}
         >
@@ -606,7 +825,7 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
 
       <ResumeSection title="Experience">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {experience.map((job, index) => (
+          {experience.map((job) => (
             <div
               key={`${job.company}-${job.role}`}
               style={{
@@ -614,21 +833,21 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
                 gap: 12,
               }}
             >
-              <span
-                aria-hidden="true"
+              <img
+                src={job.logo}
+                alt={job.company}
                 style={{
-                  flex: '0 0 22px',
-                  paddingTop: 2,
-                  fontFamily: FONT,
-                  fontWeight: 500,
-                  fontSize: 9.5,
-                  lineHeight: 1.4,
-                  letterSpacing: '0.04em',
-                  color: 'rgb(190,190,196)',
+                  width: job.logoWide ? 36 : 28,
+                  height: 28,
+                  flexShrink: 0,
+                  marginTop: 2,
+                  borderRadius: 7,
+                  objectFit: 'contain',
+                  background: '#ffffff',
+                  border: `1px solid ${RULE}`,
+                  padding: job.logoWide ? '2px 3px' : 2,
                 }}
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
+              />
               <div
                 style={{
                   flex: 1,
@@ -673,6 +892,23 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
                   }}
                 >
                   {job.company}
+                  {job.url && job.urlLabel && (
+                    <>
+                      {' '}
+                      <a
+                        href={job.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        style={{
+                          color: SUBTLE,
+                          fontWeight: 400,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        ({job.urlLabel})
+                      </a>
+                    </>
+                  )}
                   <span style={{ color: SUBTLE, fontWeight: 400 }}>
                     {' '}
                     · {job.location}
@@ -687,8 +923,111 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
         </div>
       </ResumeSection>
 
-      <ResumeSection title="Engineering">
-        <BulletList items={practices.map((text) => ({ text }))} />
+      <ResumeSection title="Key Projects">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {keyProjects.map((project) => (
+            <div
+              key={project.name}
+              style={{
+                padding: '12px 13px',
+                borderRadius: 12,
+                border: `1px solid ${RULE}`,
+                background: 'rgb(250,250,251)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 7,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <img
+                    src={project.logo}
+                    alt={project.name}
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 6,
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                      border: `1px solid ${RULE}`,
+                      background: '#ffffff',
+                    }}
+                  />
+                  <h4
+                    style={{
+                      margin: 0,
+                      fontFamily: FONT,
+                      fontWeight: 600,
+                      fontSize: 13.5,
+                      lineHeight: 1.35,
+                      letterSpacing: '-0.02em',
+                      color: INK,
+                    }}
+                  >
+                    {project.name}
+                  </h4>
+                  <span
+                    style={{
+                      fontFamily: FONT,
+                      fontWeight: 400,
+                      fontSize: 12,
+                      color: MUTED,
+                    }}
+                  >
+                    — {project.subtitle}
+                  </span>
+                </div>
+                {project.url && project.urlLabel ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    style={{
+                      fontFamily: FONT,
+                      fontWeight: 500,
+                      fontSize: 10.5,
+                      color: ACCENT,
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {project.urlLabel} ↗
+                  </a>
+                ) : project.urlLabel ? (
+                  <span
+                    style={{
+                      fontFamily: FONT,
+                      fontWeight: 500,
+                      fontSize: 10.5,
+                      color: SUBTLE,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {project.urlLabel}
+                  </span>
+                ) : null}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                {project.stack.map((tech) => (
+                  <span key={tech} style={skillChipStyle}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <BulletList items={project.bullets} />
+            </div>
+          ))}
+        </div>
       </ResumeSection>
 
       <ResumeSection title="Education">
@@ -708,10 +1047,25 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
                 border: `1px solid ${RULE}`,
                 background: 'rgb(250,250,251)',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: 4,
+                alignItems: 'flex-start',
+                gap: 10,
               }}
             >
+              <img
+                src={item.logo}
+                alt={item.school}
+                style={{
+                  width: 26,
+                  height: 26,
+                  borderRadius: 6,
+                  objectFit: 'contain',
+                  flexShrink: 0,
+                  background: '#ffffff',
+                  border: `1px solid ${RULE}`,
+                  padding: 2,
+                }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
               <span
                 style={{
                   fontFamily: FONT,
@@ -734,20 +1088,24 @@ export function AboutWindow({ onClose, onOpenResume }: AboutWindowProps) {
                   color: MUTED,
                 }}
               >
-                {item.school} · {item.period}
+                {item.school}
+                {item.period ? ` · ${item.period}` : ''}
               </span>
-              <span
-                style={{
-                  fontFamily: FONT,
-                  fontWeight: 400,
-                  fontSize: 10,
-                  lineHeight: 1.45,
-                  letterSpacing: '-0.01em',
-                  color: SUBTLE,
-                }}
-              >
-                {item.note}
-              </span>
+              {item.note && (
+                <span
+                  style={{
+                    fontFamily: FONT,
+                    fontWeight: 400,
+                    fontSize: 10,
+                    lineHeight: 1.45,
+                    letterSpacing: '-0.01em',
+                    color: SUBTLE,
+                  }}
+                >
+                  {item.note}
+                </span>
+              )}
+              </div>
             </div>
           ))}
         </div>

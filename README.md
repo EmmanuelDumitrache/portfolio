@@ -13,9 +13,9 @@ Interactive macOS-inspired desktop portfolio with a dedicated mobile experience,
 
 ## Features
 
-- **Desktop OS Shell:** Translucent menu bar with live Tokyo clock, wallpaper switcher (Mt. Fuji Dawn ⇄ Victoria Night), right-click desktop context menu, draggable project icons with hover taglines & layout reset, magnifying dock, and keyboard shortcuts (`1`–`6`, `/`, `⌘K`, `W`, `A`, `J`).
-- **Spotlight (`⌘K` / `Ctrl+K`):** Instant keyboard-driven search across projects, stack tags, live links, and portfolio actions.
-- **Print-Ready Bilingual CV:** English and Japanese (職務経歴書) resume windows with one-click Print / Save PDF styling.
+- **Desktop OS Shell:** Translucent menu bar with live Tokyo clock, wallpaper switcher (Mt. Fuji Dawn ⇄ Victoria Night), right-click desktop context menu, draggable project icons with hover taglines & layout reset, magnifying dock, and keyboard shortcuts (`1`–`6`, `/`, `⌘K`, `W`, `I`, `A`, `J`).
+- **Spotlight (`⌘K` / `Ctrl+K`):** Instant keyboard-driven search across projects, stack tags, live links, PDF resume downloads, and portfolio actions.
+- **Bilingual CV & PDF Downloads:** English (`AboutWindow`) and Japanese JIS (`履歴書・職務経歴書`) resume windows with direct PDF downloads (`/Emmanuel_Dumitrache_Resume.pdf` and `/Emmanuel_Dumitrache_Resume_JA.pdf`) plus one-click print styling.
 - **Dedicated Mobile Experience:** Compact status bar, always-visible hero intro, category filter pills, responsive glass project cards, and native bottom-sheet modals with safe-area insets.
 - **Rich Case Studies:** Per-project themes, engineering metrics strip, multi-view screenshot gallery, click-to-zoom lightbox, keyboard `←`/`→` cycling, and URL deep-linking (`?project=kairo-news`, `?project=qonquer3`, `?panel=about`).
 

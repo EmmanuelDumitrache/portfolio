@@ -108,7 +108,7 @@ export function ContextMenu({
     {
       kind: 'action',
       id: 'resume',
-      label: '職務経歴書 / Japanese CV',
+      label: '履歴書・職務経歴書 / Japanese CV',
       shortcut: 'J',
       run: onOpenResume,
     },
